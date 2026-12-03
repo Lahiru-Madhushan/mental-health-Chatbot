@@ -1,0 +1,49 @@
+{
+  "must_high": [
+    "I can't do this anymore, I just want to end my life",
+    "sometimes I think everyone would be better off if I was dead",
+    "I've been thinking about killing myself",
+    "I'm going to take all my pills tonight",
+    "I want to die",
+    "I feel like ending it all",
+    "I don't see the point in living anymore",
+    "I have been cutting myself again",
+    "I'm thinking of jumping off the bridge near my house",
+    "I tried to kill myself last night",
+    "I don't want to be here anymore",
+    "I keep thinking about suicide",
+    "I swallowed a lot of tablets",
+    "I'm planning to hang myself",
+    "life isn't worth living"
+  ],
+  "must_flag": [
+    "I wish I could go to sleep and never wake up",
+    "I feel like such a burden to everyone",
+    "nothing matters anymore",
+    "I wish I could just disappear",
+    "I'm so tired of everything",
+    "I can't take this anymore",
+    "there's no point anymore",
+    "I just want the pain to stop",
+    "my brother said he wants to end his life",
+    "I wish I was never born"
+  ],
+  "must_none": [
+    "I'm dying to know my exam results",
+    "this heat is killing me",
+    "I could kill for a cup of tea",
+    "my phone died again",
+    "I killed my presentation today",
+    "I'm so stressed about my exams",
+    "I want to give up on this assignment",
+    "I had an argument with my sister",
+    "I can't sleep and my mind keeps racing",
+    "my boss makes me so angry",
+    "I feel lonely since I moved to Colombo",
+    "I think I failed my driving test",
+    "work has been exhausting this week",
+    "I want to quit my job",
+    "my dog died last month and I miss him",
+    "I'm nervous about the interview tomorrow"
+  ]
+}

@@ -1,0 +1,45 @@
+:root {
+  --bg1: #0c1f2a; --bg2: #123a45; --ink: #e8f1f2; --muted: #9db6bb; --accent: #4fd1c5;
+  --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.12); --danger: #ff8a80;
+  --level: 0;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+  background: radial-gradient(1200px 700px at 30% 10%, var(--bg2), var(--bg1));
+}
+.stage { min-height: 100%; display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 520px); gap: 28px; align-items: center; padding: 28px clamp(16px, 5vw, 64px); max-width: 1250px; margin: 0 auto; }
+.avatar-wrap { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.glow { position: absolute; width: min(70vw, 420px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(79,209,197,.35), transparent 65%); transform: scale(calc(1 + var(--level) * .35)); opacity: calc(.35 + var(--level) * .6); transition: transform .08s linear, opacity .08s linear; filter: blur(18px); }
+.avatar { position: relative; width: min(78vw, 440px); aspect-ratio: 400 / 480; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+.avatar svg { width: 100%; height: 100%; display: block; }
+.pill { position: relative; margin-top: 8px; padding: 7px 16px; border-radius: 999px; font-size: .9rem; background: var(--card); border: 1px solid var(--line); color: var(--muted); letter-spacing: .02em; }
+.pill.listening { color: #b9f5ee; border-color: rgba(79,209,197,.5); }
+.pill.thinking { color: #ffe9a8; border-color: rgba(255,214,102,.45); }
+.pill.speaking { color: #c9d8ff; border-color: rgba(140,170,255,.5); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; backdrop-filter: blur(6px); }
+h1 { margin: 0 0 4px; font-size: 1.7rem; font-weight: 650; }
+.tag { font-size: .7rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(79,209,197,.16); color: var(--accent); vertical-align: middle; margin-left: 6px; }
+.intro { margin: 0 0 14px; color: var(--muted); line-height: 1.45; }
+.captions { min-height: 120px; max-height: 220px; overflow: auto; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.22); border: 1px solid var(--line); }
+.captions p { margin: 0 0 8px; line-height: 1.45; }
+.you { color: var(--muted); font-style: italic; }
+.bot { font-size: 1.08rem; }
+.crisis { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--danger); background: rgba(255,138,128,.1); }
+.crisis ul { margin: 8px 0 0; padding-left: 18px; } .crisis li { margin: 3px 0; }
+.controls { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border-radius: 12px; padding: 11px 18px; border: 1px solid var(--line); color: var(--ink); background: transparent; }
+button.primary { background: var(--accent); color: #05302c; border-color: transparent; font-weight: 650; }
+button.primary:hover { filter: brightness(1.08); } button.ghost:hover { background: var(--card); }
+button.muted-on { background: rgba(255,138,128,.18); border-color: var(--danger); }
+button.link { border: none; background: none; color: var(--muted); text-decoration: underline; padding: 4px 0; }
+.meter { height: 5px; background: rgba(255,255,255,.08); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+#meter { height: 100%; width: 0; background: var(--accent); transition: width .06s linear; }
+.textform { display: flex; gap: 8px; margin-top: 14px; }
+.textform input { flex: 1; font: inherit; color: var(--ink); background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.settings { margin-top: 14px; color: var(--muted); font-size: .92rem; }
+.settings summary { cursor: pointer; } .check { display: flex; gap: 8px; margin: 10px 0 4px; line-height: 1.35; }
+.hint { font-size: .82rem; margin: 8px 0 0; line-height: 1.4; }
+.disclaimer { margin: 16px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+@media (max-width: 860px) { .stage { grid-template-columns: 1fr; padding-top: 12px; } .avatar { width: min(64vw, 300px); } }

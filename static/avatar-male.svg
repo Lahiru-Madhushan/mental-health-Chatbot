@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" id="av-root">
+  <defs>
+    <radialGradient id="faceGrad" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#d6a27a"/>
+      <stop offset="60%" stop-color="#c88f66"/>
+      <stop offset="100%" stop-color="#b57a53"/>
+    </radialGradient>
+    <linearGradient id="neckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a96f49"/>
+      <stop offset="100%" stop-color="#bf845c"/>
+    </linearGradient>
+    <linearGradient id="cardiganGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b5a6b"/>
+      <stop offset="100%" stop-color="#2c4553"/>
+    </linearGradient>
+    <clipPath id="faceClip"><path d="M118,222 C114,150 152,102 200,102 C248,102 286,150 282,222 C280,290 246,352 200,356 C154,352 120,290 118,222 Z"/></clipPath>
+    <clipPath id="eyeClip"><path d="M-21,0 C-12,-12 12,-12 21,0 C12,10 -12,10 -21,0 Z"/></clipPath>
+    <clipPath id="mouthClip"><path id="mouthClipPath" d="M164,322 C182,318 218,318 236,322 C220,330 180,330 164,322 Z"/></clipPath>
+  </defs>
+
+  <!-- torso -->
+  <g id="torso" transform="translate(0,-24)">
+    <path d="M20,520 C24,430 64,404 130,392 L270,392 C336,404 376,430 380,520 Z" fill="url(#cardiganGrad)"/>
+    <path d="M160,392 L200,456 L240,392 Z" fill="#e8edf0"/>
+    <path d="M160,392 L176,392 L204,452 L196,462 Z" fill="#c9d3d9"/>
+    <path d="M240,392 L224,392 L196,452 L204,462 Z" fill="#c9d3d9"/>
+    <path d="M130,392 C150,400 168,402 182,420 L200,462 L164,392 Z" fill="#2c4553" opacity=".55"/>
+    <path d="M270,392 C250,400 232,402 218,420 L200,462 L236,392 Z" fill="#2c4553" opacity=".55"/>
+  </g>
+
+  <!-- neck -->
+  <path d="M162,318 L162,380 C176,396 224,396 238,380 L238,318 Z" fill="url(#neckGrad)"/>
+  <ellipse cx="200" cy="360" rx="36" ry="13" fill="#000" opacity=".2"/>
+
+  <!-- head (animated as a group) -->
+  <g id="head">
+    <ellipse cx="114" cy="240" rx="13" ry="24" fill="#bd8559"/>
+    <ellipse cx="286" cy="240" rx="13" ry="24" fill="#bd8559"/>
+    <ellipse cx="114" cy="242" rx="6" ry="13" fill="#a56d47" opacity=".6"/>
+    <ellipse cx="286" cy="242" rx="6" ry="13" fill="#a56d47" opacity=".6"/>
+
+    <path d="M118,222 C114,150 152,102 200,102 C248,102 286,150 282,222 C280,290 246,352 200,356 C154,352 120,290 118,222 Z" fill="url(#faceGrad)"/>
+
+    <!-- stubble and moustache -->
+    <path clip-path="url(#faceClip)" d="M112,240 C128,336 164,362 200,362 C236,362 272,336 288,240 C270,304 242,330 200,334 C158,330 130,304 112,240 Z" fill="#2a1a14" opacity=".22"/>
+    <path d="M166,312 C178,298 192,300 200,305 C208,300 222,298 234,312 C222,307 208,308 200,311 C192,308 178,307 166,312 Z" fill="#241711" opacity=".6"/>
+
+    <!-- cheeks, smile lines -->
+    <ellipse id="cheekL" cx="148" cy="272" rx="20" ry="12" fill="#d4756b" opacity="0"/>
+    <ellipse id="cheekR" cx="252" cy="272" rx="20" ry="12" fill="#d4756b" opacity="0"/>
+    <path id="smileL" d="M150,284 C148,304 156,318 168,326" fill="none" stroke="#7a4a30" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+    <path id="smileR" d="M250,284 C252,304 244,318 232,326" fill="none" stroke="#7a4a30" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+
+    <!-- nose -->
+    <path d="M201,236 C199,256 193,272 188,282 C193,291 207,291 212,282" fill="none" stroke="#7d4b30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+    <ellipse cx="192" cy="287" rx="3.6" ry="2.4" fill="#5a3320" opacity=".5"/>
+    <ellipse cx="208" cy="287" rx="3.6" ry="2.4" fill="#5a3320" opacity=".5"/>
+    <path d="M206,244 C210,258 214,270 212,280" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".08"/>
+
+    <!-- eyes -->
+    <g id="eyeL" transform="translate(160,232)">
+      <path d="M-26,-13 C-12,-24 12,-24 26,-13" fill="none" stroke="#7d4b30" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+      <g clip-path="url(#eyeClip)">
+        <path d="M-21,0 C-12,-12 12,-12 21,0 C12,10 -12,10 -21,0 Z" fill="#f4f1ec"/>
+        <circle id="irisL" cx="0" cy="0" r="9" fill="#4a3022"/>
+        <circle id="pupilL" cx="0" cy="0" r="4.3" fill="#120b08"/>
+        <circle id="glintL" cx="3" cy="-3" r="2" fill="#fff" opacity=".9"/>
+        <rect id="lidL" x="-26" y="-18" width="52" height="0" fill="#c48a62"/>
+      </g>
+      <g id="lashL"><path d="M-22,0 C-12,-13 12,-13 22,0" fill="none" stroke="#1a110d" stroke-width="3" stroke-linecap="round"/></g>
+    </g>
+    <g id="eyeR" transform="translate(240,232)">
+      <path d="M-26,-13 C-12,-24 12,-24 26,-13" fill="none" stroke="#7d4b30" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+      <g clip-path="url(#eyeClip)">
+        <path d="M-21,0 C-12,-12 12,-12 21,0 C12,10 -12,10 -21,0 Z" fill="#f4f1ec"/>
+        <circle id="irisR" cx="0" cy="0" r="9" fill="#4a3022"/>
+        <circle id="pupilR" cx="0" cy="0" r="4.3" fill="#120b08"/>
+        <circle id="glintR" cx="3" cy="-3" r="2" fill="#fff" opacity=".9"/>
+        <rect id="lidR" x="-26" y="-18" width="52" height="0" fill="#c48a62"/>
+      </g>
+      <g id="lashR"><path d="M-22,0 C-12,-13 12,-13 22,0" fill="none" stroke="#1a110d" stroke-width="3" stroke-linecap="round"/></g>
+    </g>
+
+    <!-- brows -->
+    <g id="browL" transform="translate(160,203)"><path d="M-27,5 C-14,-6 8,-9 27,-3" fill="none" stroke="#1c1411" stroke-width="7.5" stroke-linecap="round"/></g>
+    <g id="browR" transform="translate(240,203) scale(-1,1)"><path d="M-27,5 C-14,-6 8,-9 27,-3" fill="none" stroke="#1c1411" stroke-width="7.5" stroke-linecap="round"/></g>
+
+    <!-- mouth -->
+    <g id="mouth">
+      <path id="mouthInner" d="M164,322 C182,318 218,318 236,322 C220,330 180,330 164,322 Z" fill="#4a1d1b" opacity="0"/>
+      <g clip-path="url(#mouthClip)">
+        <rect id="teeth" x="170" y="318" width="60" height="0" rx="3" fill="#f4f1ec"/>
+        <ellipse id="tongue" cx="200" cy="334" rx="14" ry="0" fill="#b4605a"/>
+      </g>
+      <path id="lowerLip" d="M176,332 C190,342 210,342 224,332" fill="none" stroke="#a65a50" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+      <path id="lipLine" d="M164,322 C182,318 218,318 236,322 C220,330 180,330 164,322 Z" fill="none" stroke="#8a4238" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <!-- hair -->
+    <path d="M110,230 C94,126 146,68 204,68 C268,68 308,120 290,230 C286,186 270,158 242,146 C214,160 168,160 138,178 C122,190 112,210 110,230 Z" fill="#1c1613"/>
+    <path d="M142,112 C174,88 226,88 262,110" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".08"/>
+    <path d="M150,150 C176,132 214,128 242,146" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+  </g>
+</svg>
