@@ -44,5 +44,8 @@ EMBED_MODEL = _env("EMBED_MODEL", "sentence-transformers/paraphrase-multilingual
 BOT_NAME = _env("BOT_NAME", "Sam")
 MAX_HISTORY_MESSAGES = int(_env("MAX_HISTORY_MESSAGES", "20"))
 FAKE_MODE = _env("VOICE_FAKE", "0") == "1"
+# Extra hostnames whose pages may open the WebSocket, comma separated. A leading dot matches any
+# subdomain, e.g. ".hf.space" for Hugging Face Spaces. localhost is always allowed.
+ALLOWED_HOSTS = [h.strip().lower() for h in (_env("ALLOWED_HOSTS", "") or "").split(",") if h.strip()]
 
 PIPER_LENGTH_SCALE = float(_env("PIPER_LENGTH_SCALE", "1.0"))  # <1.0 = faster speech

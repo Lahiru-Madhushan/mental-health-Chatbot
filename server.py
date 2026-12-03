@@ -1,6 +1,7 @@
 """Real-time voice counsellor server (FastAPI + WebSocket).
 
 Run:   uvicorn server:app --host 127.0.0.1 --port 8000
+Deploy: see DEPLOY.md (Docker / Hugging Face Spaces).
 Demo UI without any models/keys:   set VOICE_FAKE=1 first.
 
 Latency design
@@ -46,7 +47,20 @@ mimetypes.add_type("application/wasm", ".wasm")
 mimetypes.add_type("application/octet-stream", ".onnx")
 
 STATIC = cfg.ROOT / "static"
-ALLOWED_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
+
+
+def origin_allowed(origin: str | None) -> bool:
+    """Same-machine pages always; other sites only if listed in ALLOWED_HOSTS (".example.com" = any subdomain)."""
+    if not origin:
+        return True
+    host = (urlparse(origin).hostname or "").lower()
+    if host in LOCAL_HOSTS:
+        return True
+    for allowed in cfg.ALLOWED_HOSTS:
+        if host == allowed.lstrip(".") or (allowed.startswith(".") and host.endswith(allowed)):
+            return True
+    return False
 _USER_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_AUDIO_BYTES = 16000 * 2 * 60  # 60 s
 
@@ -131,8 +145,7 @@ def create_app(components: Components | None = None) -> FastAPI:
 
     @app.websocket("/ws")
     async def ws_endpoint(ws: WebSocket):
-        origin = ws.headers.get("origin")
-        if origin and urlparse(origin).hostname not in ALLOWED_HOSTS:
+        if not origin_allowed(ws.headers.get("origin")):
             await ws.close(code=1008)
             return
         await ws.accept()
