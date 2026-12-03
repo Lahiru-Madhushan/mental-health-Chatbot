@@ -124,3 +124,19 @@ def test_foreign_origin_is_rejected(tmp_path):
         with pytest.raises(WebSocketDisconnect):
             with client.websocket_connect("/ws", headers={"origin": "https://evil.example"}) as ws:
                 ws.receive_text()
+
+
+def test_origin_allowlist(monkeypatch):
+    import server
+    from voice import config as cfg
+
+    monkeypatch.setattr(cfg, "ALLOWED_HOSTS", [".hf.space", "example.org"])
+    assert server.origin_allowed(None)
+    assert server.origin_allowed("http://localhost:8000")
+    assert server.origin_allowed("https://someone-sam.hf.space")
+    assert server.origin_allowed("https://example.org")
+    assert not server.origin_allowed("https://evil-hf.space")
+    assert not server.origin_allowed("https://hf.space.evil.com")
+    assert not server.origin_allowed("https://sub.example.org")
+    monkeypatch.setattr(cfg, "ALLOWED_HOSTS", [])
+    assert not server.origin_allowed("https://someone-sam.hf.space")
