@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sam – AI counselling companion</title>
+  <link rel="stylesheet" href="/static/voice.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="avatar-wrap" aria-label="Sam, AI companion">
+      <div class="glow" id="glow"></div>
+      <div id="avatar" class="avatar" role="img" aria-label="Animated male counsellor avatar"></div>
+      <div id="statePill" class="pill idle">Ready when you are</div>
+    </section>
+
+    <section class="panel">
+      <h1>Sam <span class="tag">AI companion</span></h1>
+      <p class="intro">A private space to talk things through, out loud. Sam is an AI, not a therapist.</p>
+
+      <div class="captions" aria-live="polite">
+        <p id="youLine" class="you"></p>
+        <p id="botLine" class="bot"></p>
+      </div>
+
+      <div id="crisis" class="crisis" hidden>
+        <strong>If you might hurt yourself or are in danger, please reach out now:</strong>
+        <ul id="crisisList"></ul>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="primary" type="button">Start conversation</button>
+        <button id="muteBtn" class="ghost" type="button" hidden>Mute mic</button>
+        <button id="stopBtn" class="ghost" type="button" hidden>End</button>
+      </div>
+      <div class="meter" id="meterWrap" hidden><div id="meter"></div></div>
+
+      <form id="textForm" class="textform" autocomplete="off">
+        <input id="textInput" type="text" placeholder="…or type a message" maxlength="1000" />
+        <button type="submit" class="ghost">Send</button>
+      </form>
+
+      <details class="settings">
+        <summary>Privacy &amp; performance</summary>
+        <label class="check"><input type="checkbox" id="remember" /> Remember a short summary of our sessions (stored only on this computer)</label>
+        <button id="deleteMem" class="link" type="button">Delete my saved notes</button>
+        <p class="hint">Your voice is transcribed on this computer. Only the text of the conversation is sent to Gemini to write replies, with phone numbers and emails removed first.</p>
+        <p class="hint" id="latency">Latency: –</p>
+      </details>
+
+      <p class="disclaimer">Not a substitute for professional care. In Sri Lanka you can call <b>1926</b> (National Mental Health Helpline) or <b>1333</b> (CCC Line) any time. Headphones give the best experience.</p>
+    </section>
+  </main>
+
+  <script src="/static/vendor/vad/ort.wasm.min.js"></script>
+  <script src="/static/vendor/vad/bundle.min.js"></script>
+  <script src="/static/avatar.js"></script>
+  <script src="/static/voice.js"></script>
+</body>
+</html>
